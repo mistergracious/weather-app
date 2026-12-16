@@ -284,11 +284,11 @@ function renderHourlyForecast(hourlyWeather) {
     temperature.textContent =
       `${formatTemperature(hourlyWeather.temperature_2m[index])}${getTemperatureUnitSymbol()}`;
 
-    const description = document.createElement("p");
-    description.className = "visually-hidden";
-    description.textContent = condition.description;
-
-    hourCard.append(timeLabel, icon, temperature, description);
+    hourCard.setAttribute(
+      "aria-label",
+      `${timeLabel.textContent}: ${condition.description}, ${temperature.textContent}`
+    );
+    hourCard.append(timeLabel, icon, temperature);
     hourlyForecast.append(hourCard);
   });
 }
