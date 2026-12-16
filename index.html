@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css?v=12" />
+    <script src="script.js?v=11" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="app-header">
+        <h1>Weather App</h1>
+        <button id="theme-toggle" type="button" aria-pressed="false">
+          Use dark theme
+        </button>
+      </header>
+
+      <form id="search-form">
+        <label for="city-input">Search for a city</label>
+        <input
+          id="city-input"
+          name="city"
+          type="search"
+          placeholder="e.g. Mumbai"
+          required
+        />
+        <button id="search-button" type="submit">Search</button>
+      </form>
+
+      <section id="recent-searches" aria-labelledby="recent-heading" hidden>
+        <h2 id="recent-heading">Recent searches</h2>
+        <ul id="recent-list"></ul>
+      </section>
+
+      <section id="favorite-searches" aria-labelledby="favorite-heading" hidden>
+        <h2 id="favorite-heading">Favorite cities</h2>
+        <ul id="favorite-list"></ul>
+      </section>
+
+      <p id="status-message" role="status" aria-live="polite">
+        Search for a city to see its weather.
+      </p>
+
+      <div id="location-picker" hidden>
+        <label for="location-select">Choose the correct city</label>
+        <select id="location-select"></select>
+        <button id="choose-location" type="button">Show weather</button>
+      </div>
+
+      <section id="weather-results" aria-labelledby="weather-heading">
+        <div class="weather-heading-row">
+          <h2 id="weather-heading">Current weather</h2>
+          <div class="weather-actions">
+            <button id="unit-toggle" type="button">Show °F</button>
+            <button id="favorite-toggle" type="button" aria-pressed="false" hidden>
+              ☆ Add to favorites
+            </button>
+          </div>
+        </div>
+        <div class="location-line">
+          <p id="weather-location">No city selected yet.</p>
+        </div>
+        <p id="weather-condition">
+          <span id="weather-icon" aria-hidden="true">🌡️</span>
+          <span id="condition-text">Condition: —</span>
+        </p>
+        <p>Temperature: <span id="temperature">—</span> <span id="temperature-unit">°C</span></p>
+        <p>Humidity: <span id="humidity">—</span>%</p>
+        <p>Wind speed: <span id="wind-speed">—</span> km/h</p>
+      </section>
+
+      <section id="hourly-section" aria-labelledby="hourly-heading">
+        <h2 id="hourly-heading">Next 24 hours</h2>
+        <div id="hourly-forecast" class="hourly-forecast">
+          <p>Search for a city to see the hourly forecast.</p>
+        </div>
+      </section>
+
+      <section id="forecast-section" aria-labelledby="forecast-heading">
+        <h2 id="forecast-heading">5-day forecast</h2>
+        <div id="daily-forecast" class="forecast-grid">
+          <p>Search for a city to see the forecast.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+
+
+
+
+
+
+
