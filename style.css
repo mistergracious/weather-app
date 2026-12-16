@@ -104,6 +104,12 @@ main {
   margin-bottom: 0;
 }
 
+@media (max-width: 31.99rem) {
+  .app-header {
+    margin-bottom: 0.75rem;
+  }
+}
+
 h1,
 h2 {
   margin-top: 0;
